@@ -5,44 +5,23 @@ import { mongodbAdapter } from "better-auth/adapters/mongodb";
 import { MongoClient } from "mongodb";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
-import dns from "node:dns";
 import { initializeUserBoard } from "../init-user-board";
+import dns from "node:dns";
 
-// Configure DNS before MongoDB connects
+// Use reliable DNS servers for MongoDB SRV resolution
 dns.setServers(["8.8.8.8", "1.1.1.1"]);
-
-console.log("MongoDB DNS servers:", dns.getServers());
-
-dns.promises
-  .resolveSrv("_mongodb._tcp.cluster0.ycixkty.mongodb.net")
-  .then((records) => {
-    console.log("MongoDB SRV lookup successful:", records);
-  })
-  .catch((error) => {
-    console.error("MongoDB SRV lookup failed:", error);
-  });
-
-console.log("AUTH FILE LOADED");
-console.log("DNS SERVERS:", dns.getServers());
-
-dns.promises
-  .resolveSrv("_mongodb._tcp.cluster0.ycixkty.mongodb.net")
-  .then((records) => {
-    console.log("SRV SUCCESS:", records);
-  })
-  .catch((error) => {
-    console.error("SRV FAILED:", error);
-  });
 
 const client = new MongoClient(process.env.MONGODB_URI!, {
   serverSelectionTimeoutMS: 10000,
 });
+
 const db = client.db();
 
 export const auth = betterAuth({
   database: mongodbAdapter(db, {
     client,
   }),
+
   session: {
     cookieCache: {
       enabled: true,
@@ -53,6 +32,7 @@ export const auth = betterAuth({
   emailAndPassword: {
     enabled: true,
   },
+
   databaseHooks: {
     user: {
       create: {

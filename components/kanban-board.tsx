@@ -94,10 +94,6 @@ function DroppableColumn({
     },
   });
 
-  function deleteColumn(id) {
-    sortedColumns = sortedColumns.filter((column) => column._id !== id);
-  }
-
   const sortedJobs =
     column.jobApplications?.sort((a, b) => a.order - b.order) || [];
   return (
@@ -318,6 +314,7 @@ export default function KanbanBoard({ board, userId }: KanbanBoardProps) {
     .find((job) => job._id === activeId);
   return (
     <DndContext
+      id="job-application-kanban"
       sensors={sensors}
       collisionDetection={closestCorners}
       onDragStart={handleDragStart}

@@ -4,6 +4,7 @@ import "./globals.css";
 import { cn } from "@/lib/utils";
 import Navbar from "@/components/navbar";
 import { Toaster } from "sonner";
+import NavbarWrapper from "@/components/navbar-wrapper";
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
@@ -39,10 +40,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       )}
     >
       <body className="min-h-full flex flex-col">
+        <div className="h-16" />
         <Navbar />
-
         {children}
-        <Toaster position="top-right" richColors />
       </body>
     </html>
   );
