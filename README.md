@@ -33,7 +33,7 @@ Create a `.env.local` file with the required MongoDB and authentication environm
 
 ## Live Demo & Repository
 
-- [Live Demo](YOUR_LIVE_DEMO_URL)
+- [Live Demo](https://job-application-henna-iota.vercel.app/)
 - [GitHub Repository](https://github.com/Fizza721/job-application-tracker)
 
 ## Author
