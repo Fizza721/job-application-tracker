@@ -5,6 +5,7 @@ import { mongodbAdapter } from "better-auth/adapters/mongodb";
 import { MongoClient } from "mongodb";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { Resend } from "resend";
 import { initializeUserBoard } from "../init-user-board";
 import dns from "node:dns";
 
@@ -16,6 +17,8 @@ const client = new MongoClient(process.env.MONGODB_URI!, {
 });
 
 const db = client.db();
+
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 export const auth = betterAuth({
   database: mongodbAdapter(db, {
@@ -31,6 +34,26 @@ export const auth = betterAuth({
 
   emailAndPassword: {
     enabled: true,
+
+    sendResetPassword: async ({ user, url }) => {
+      const { error } = await resend.emails.send({
+        from: "Job Application Tracker <onboarding@resend.dev>",
+        to: user.email,
+        subject: "Reset your password",
+        html: `
+          <h2>Password Reset</h2>
+          <p>You requested to reset your password.</p>
+          <p>Click the link below to choose a new password:</p>
+          <a href="${url}">Reset Password</a>
+          <p>If you didn't request this, you can ignore this email.</p>
+        `,
+      });
+
+      if (error) {
+        console.error("Password reset email failed:", error);
+        throw new Error("Could not send password reset email.");
+      }
+    },
   },
 
   databaseHooks: {

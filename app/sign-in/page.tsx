@@ -94,6 +94,14 @@ export default function SignIn() {
                 minLength={8}
                 className="border-gray-300 focus:border-primary focus:ring-primary"
               />
+              <div className="text-right">
+                <Link
+                  href="/forgot-password"
+                  className="text-sm font-medium text-primary hover:underline"
+                >
+                  Forgot password?
+                </Link>
+              </div>
             </div>
           </CardContent>
           <CardFooter className="flex flex-col space-y-4">
